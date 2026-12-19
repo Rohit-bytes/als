@@ -425,7 +425,7 @@ class _SubjectAttendanceState extends State<SubjectAttendance> {
   // CLASS TILE
   Widget _classTile({
     required IconData icon,
-    bool? isrecent,
+    // bool? isrecent,
     IconData? playbutton,
     required String title,
     required String subtitle,
@@ -499,7 +499,9 @@ class _SubjectAttendanceState extends State<SubjectAttendance> {
                 decoration: BoxDecoration(
                   color: isUpcoming
                       ? const Color(0xFFE5F0FF)
-                      : const Color(0xFFE1F9EE),
+                      : (status == "Present" || status == "present")
+                      ? const Color(0xFFE1F9EE)
+                      : const Color(0xFFFFE8E8),
                   borderRadius: BorderRadius.circular(20),
                 ),
                 child: Text(
@@ -507,26 +509,33 @@ class _SubjectAttendanceState extends State<SubjectAttendance> {
                   style: TextStyle(
                     fontSize: 10,
                     fontWeight: FontWeight.bold,
-                    color: isUpcoming ? Colors.blue : Colors.green,
+                    color: isUpcoming
+                        ? Colors.blue
+                        : (status == "Present" || status == "present")
+                        ? Colors.green
+                        : Colors.red,
                   ),
                 ),
               ),
               SizedBox(width: 5.w),
-              Container(
-                height: 38,
-                width: 38,
-                decoration: BoxDecoration(
-                  color: isstarted == false
-                      ? const Color.fromARGB(255, 255, 239, 229)
-                      : const Color(0xFFE1F9EE),
-                  borderRadius: BorderRadius.circular(50),
-                ),
-                child: Icon(
-                  playbutton ?? (isstarted ? Icons.play_arrow : Icons.stop),
-                  color: isstarted == false ? Colors.red : Colors.green,
-                  size: 21,
-                ),
-              ),
+              isUpcoming
+                  ? Container(
+                      height: 38,
+                      width: 38,
+                      decoration: BoxDecoration(
+                        color: isstarted == false
+                            ? const Color.fromARGB(255, 255, 239, 229)
+                            : const Color(0xFFE1F9EE),
+                        borderRadius: BorderRadius.circular(50),
+                      ),
+                      child: Icon(
+                        playbutton ??
+                            (isstarted ? Icons.play_arrow : Icons.stop),
+                        color: isstarted == false ? Colors.red : Colors.green,
+                        size: 21,
+                      ),
+                    )
+                  : SizedBox.shrink(),
             ],
           ),
         ),
