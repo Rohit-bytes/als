@@ -13,4 +13,5 @@ class AppRoutes {
   static const String enterSubjectManually = '/enterSubjectManually';
   static const String StartAttendanceScreen = '/startAttendanceScreen';
   static const String GenerateQrScreen = '/generateQrScreen';
+  static const String ScannerScreen = '/scanner_screen';
 }

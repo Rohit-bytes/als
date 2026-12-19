@@ -10,6 +10,7 @@ import 'package:als/view/add_class/upload_excel_sheet.dart';
 import 'package:als/view/add_subject/add_subject_manually.dart';
 import 'package:als/view/generate_qr/generate_qr_screen.dart';
 import 'package:als/view/landing_page.dart';
+import 'package:als/view/student_screens/Scanner_Screen.dart';
 import 'package:als/view/view_all_classes.dart';
 import 'package:get/get.dart';
 
@@ -92,6 +93,12 @@ class AppPages {
     GetPage(
       name: AppRoutes.GenerateQrScreen,
       page: () => const GenerateQrScreen(),
+      transition: Transition.fade,
+      transitionDuration: const Duration(milliseconds: 500),
+    ),
+    GetPage(
+      name: AppRoutes.ScannerScreen,
+      page: () => const ScannerScreen(),
       transition: Transition.fade,
       transitionDuration: const Duration(milliseconds: 500),
     ),

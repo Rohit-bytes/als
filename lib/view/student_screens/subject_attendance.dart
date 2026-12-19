@@ -2,11 +2,14 @@ import 'package:als/auth/custom_widgets/custom_circle_button.dart';
 import 'package:als/core/color_pallete.dart';
 import 'package:als/view/add_subject/custom_widgets/custom_subject_tile.dart';
 import 'package:als/view/custom_homepage_widgets.dart/custom_appbar.dart';
+import 'package:als/view/student_screens/Scanner_Screen.dart';
 import 'package:als/viewmodel/subject_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
+import 'package:mobile_scanner/mobile_scanner.dart';
+import 'package:qr_flutter/qr_flutter.dart';
 
 class SubjectAttendance extends StatefulWidget {
   final int subject_id;
@@ -223,28 +226,51 @@ class _SubjectAttendanceState extends State<SubjectAttendance> {
 
                         const SizedBox(height: 8),
 
-                        ListView.builder(
-                          shrinkWrap: true,
-                          physics: NeverScrollableScrollPhysics(),
-                          itemCount: s.upcomingclasses.length > 3
-                              ? 3
-                              : s.upcomingclasses.length,
-                          itemBuilder: (context, index) {
-                            return _classTile(
-                              isstarted: s.startattendance,
-                              playbutton: Icons.play_arrow,
-                              ontap: () {},
-                              icon: Icons.event_available,
-                              title:
-                                  "Attendance Id ${s.upcomingclasses[index]["id"]} | ${subjectName}",
-                              subtitle:
-                                  '${DateFormat('dd MMM yyyy, hh:mm a').format(DateTime.parse(s.upcomingclasses[index]["date"])).toUpperCase()}',
-                              status:
-                                  'Duration ${s.upcomingclasses[index]["duration"]} Sec',
-                              isUpcoming: true,
-                            );
-                          },
-                        ),
+                        s.upcomingclasses.length == 0
+                            ? Center(
+                                child: Container(
+                                  child: Image.asset(
+                                    "assets/nosubjectfound.png",
+                                    width: 300,
+                                  ),
+                                ),
+                              )
+                            : ListView.builder(
+                                shrinkWrap: true,
+                                physics: NeverScrollableScrollPhysics(),
+                                itemCount: s.upcomingclasses.length > 3
+                                    ? 3
+                                    : s.upcomingclasses.length,
+                                itemBuilder: (context, index) {
+                                  return _classTile(
+                                    isstarted: s.startattendance,
+                                    playbutton: Icons.play_arrow,
+                                    ontap: () {
+                                      Get.to(() => const ScannerScreen())?.then(
+                                        (value) {
+                                          if (value != null) {
+                                            String scannedValue = value
+                                                .toString();
+                                            print(
+                                              'Scanned QR Code: $scannedValue',
+                                            );
+                                            s.startattendance = true;
+                                            s.update();
+                                          }
+                                        },
+                                      );
+                                    },
+                                    icon: Icons.event_available,
+                                    title:
+                                        "Attendance Id ${s.upcomingclasses[index]["id"]} | ${subjectName}",
+                                    subtitle:
+                                        '${DateFormat('dd MMM yyyy, hh:mm a').format(DateTime.parse(s.upcomingclasses[index]["date"])).toUpperCase()}',
+                                    status:
+                                        'Duration ${s.upcomingclasses[index]["duration"]} Sec',
+                                    isUpcoming: true,
+                                  );
+                                },
+                              ),
 
                         const SizedBox(height: 18),
 
